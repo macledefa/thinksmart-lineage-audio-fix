@@ -1,0 +1,5 @@
+*.bat text eol=crlf
+*.sh text eol=lf
+*.rc text eol=lf
+patch/*.txt text eol=lf
+bin/* binary

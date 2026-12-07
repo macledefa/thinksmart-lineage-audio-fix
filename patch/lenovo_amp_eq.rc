@@ -1,0 +1,12 @@
+# Re-applies Lenovo's TAS5782M DSP calibration at every boot
+# (Lenovo ThinkSmart View CD-18781Y, LineageOS 15.1 "starfire")
+service lenovo_amp_eq /vendor/bin/tasdump apply /vendor/etc/lenovo_amp_eq.txt
+    class late_start
+    user root
+    group root
+    seclabel u:r:su:s0
+    oneshot
+    disabled
+
+on property:sys.boot_completed=1
+    start lenovo_amp_eq
